@@ -1,0 +1,351 @@
+/* ==========================================================================
+   MD JASIM AKHATAR — V2 NULL-DRIVEN MOTION, AURA & MICRO-INTERACTIONS
+   Bi-Directional Scroll Ready • Breathing Lavender Aura • Spring Physics
+   ========================================================================== */
+
+/* 1. Hero Canvas Entrance (Animates outer shell cleanly without locking Null layers) */
+.hero-canvas {
+  animation: heroCanvasIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroCanvasIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 2. Null-Engine Opacity & Smooth Fallback Layer */
+[data-null-layer] {
+  --null-opacity: 1;
+  opacity: var(--null-opacity);
+}
+
+/* 3. Breathing Radial Lavender Light Field inside Hero */
+.hero-aura__glow--main {
+  animation: auraDriftMain 12s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.hero-aura__glow--bloom {
+  animation: auraDriftBloom 15s ease-in-out infinite alternate-reverse;
+  will-change: transform, opacity;
+}
+
+@keyframes auraDriftMain {
+  0% {
+    opacity: 0.78;
+    transform: translate3d(-18px, -10px, 0) scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate3d(18px, 12px, 0) scale(1.07);
+  }
+  100% {
+    opacity: 0.84;
+    transform: translate3d(-8px, 18px, 0) scale(1.03);
+  }
+}
+
+@keyframes auraDriftBloom {
+  0% {
+    opacity: 0.56;
+    transform: translate3d(14px, 10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 0.86;
+    transform: translate3d(-22px, -16px, 0) scale(1.1);
+  }
+}
+
+/* 4. Signature Orbiting Letter Animation ("Expl[o]rer") */
+.orbit-letter__rings {
+  animation: letterOrbitFloat 7.2s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.orbit-letter__dot {
+  animation: orbitDotPulse 2.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes letterOrbitFloat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(15deg) scale(1.06);
+  }
+}
+
+@keyframes orbitDotPulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.28);
+  }
+}
+
+/* 5. Blueprint SVG Stroke Glow & Live Scroll-Draw Hook */
+.bp-stroke-draw {
+  stroke-dasharray: 820;
+  stroke-dashoffset: var(--bp-offset, 0);
+  animation: blueprintGlow 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes blueprintGlow {
+  0% {
+    filter: drop-shadow(0 0 6px rgba(196, 181, 255, 0.38));
+  }
+  100% {
+    filter: drop-shadow(0 0 14px rgba(196, 181, 255, 0.82));
+  }
+}
+
+/* 6. Lilac/Violet Pointer Spotlight on Obsidian Modular Cards */
+/* Excludes .telemetry-card--secondary so desktop concave cutouts stay intact */
+.spotlight-card {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+}
+
+.spotlight-card:not(.telemetry-card--secondary)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--spot-x) var(--spot-y),
+    rgba(196, 181, 255, 0.16),
+    rgba(124, 99, 230, 0.06) 46%,
+    transparent 74%
+  );
+  opacity: var(--spot-opacity);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.spotlight-card:not(.telemetry-card--secondary)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(235, 229, 255, 0.48) 50%,
+    transparent 100%
+  );
+  opacity: 0.65;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 7. Staggered Spring Pop-In on Hero Circular Social Dock */
+.spring-orb {
+  animation: orbPopIn 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.spring-orb:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.spring-orb:nth-child(2) {
+  animation-delay: 0.28s;
+}
+
+.spring-orb:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.spring-orb:nth-child(4) {
+  animation-delay: 0.44s;
+}
+
+.spring-orb:nth-child(5) {
+  animation-delay: 0.52s;
+}
+
+.spring-orb:active {
+  transform: scale(0.9) !important;
+}
+
+@keyframes orbPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 8. 3D Book Cover Metallic Lilac Sheen on Focus/Hover */
+.book-card__cover {
+  overflow: hidden;
+}
+
+.book-card__cover::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 60%;
+  height: 140%;
+  background: linear-gradient(
+    108deg,
+    transparent 20%,
+    rgba(235, 229, 255, 0.16) 50%,
+    transparent 80%
+  );
+  transform: skewX(-16deg);
+  transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.book-card:hover .book-card__cover::after,
+.book-card.is-focused .book-card__cover::after {
+  left: 145%;
+}
+
+/* 9. Active Pitch Player Card Subtle Lilac Rim Pulse */
+.player-card.is-active {
+  animation: playerRimGlow 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes playerRimGlow {
+  0% {
+    border-color: rgba(196, 181, 255, 0.36);
+  }
+  100% {
+    border-color: rgba(235, 229, 255, 0.72);
+  }
+}
+
+/* 10. Lilac Status Pulse Dot */
+.pulse-dot {
+  animation: lilacPulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@keyframes lilacPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(196, 181, 255, 0.78);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(196, 181, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(196, 181, 255, 0);
+  }
+}
+
+/* 11. Infinite Architectural Marquee */
+.marquee-track {
+  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* 12. Button Sheen Sweep on Hover */
+.btn--obsidian::after,
+.btn--lilac::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -120%;
+  width: 65%;
+  height: 160%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 80%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn--obsidian:hover::after,
+.btn--lilac:hover::after {
+  left: 145%;
+}
+
+/* 13. Tactile Lilac Touch Ripple */
+.touch-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(235, 229, 255, 0.36);
+  transform: scale(0);
+  animation: rippleExpand 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* 14. Accessibility: Strict Reduced-Motion Overrides */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-null-layer] {
+    --null-x: 0px !important;
+    --null-y: 0px !important;
+    --null-rot: 0deg !important;
+    --null-scale: 1 !important;
+    --null-opacity: 1 !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero-canvas,
+  .spring-orb {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+  }
+}
